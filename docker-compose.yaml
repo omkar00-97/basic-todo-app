@@ -1,0 +1,26 @@
+name: todo-app
+services:
+  app:
+    build: .
+    container_name: todo-app
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: ${PORT}
+      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/${MONGO_INITDB_DATABASE}?authSource=admin
+    depends_on:
+      - mongodb
+
+
+  mongodb:
+    image: mongo:7
+    container_name: todo-mongodb
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
